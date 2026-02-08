@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feyi 💖</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(circle at top, #ff4d6d, #120016);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}
+
+/* PARALLAX CONTAINER */
+.scene {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform-style: preserve-3d;
+}
+
+/* CARD */
+.card {
+    width: 360px;
+    padding: 35px;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(25px);
+    box-shadow: 0 0 50px rgba(255,77,109,0.8);
+    text-align: center;
+    color: white;
+    transform-style: preserve-3d;
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 15px #ff4d6d;
+}
+
+p {
+    font-size: 18px;
+    color: #ffdbe3;
+}
+
+.buttons {
+    margin-top: 30px;
+    height: 140px;
+    position: relative;
+}
+
+button {
+    padding: 14px 32px;
+    border: none;
+    border-radius: 40px;
+    font-size: 18px;
+    cursor: pointer;
+    position: absolute;
+}
+
+#yes {
+    left: 15%;
+    background: linear-gradient(45deg,#ff4d6d,#ff85a2);
+    color: white;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+#no {
+    right: 15%;
+    background: #333;
+    color: white;
+}
+
+/* LOVE LETTER */
+.letter {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg,#ff4d6d,#ffb3c6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    color: white;
+}
+
+.letter-box {
+    max-width: 500px;
+    background: rgba(255,255,255,0.2);
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(20px);
+    animation: open 1s ease;
+}
+
+@keyframes open {
+    from { transform: scale(0.6); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.letter h2 {
+    margin-bottom: 15px;
+}
+
+.tap {
+    margin-top: 20px;
+    opacity: 0.8;
+    font-size: 14px;
+}
+
+/* FLOATING HEARTS */
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 8s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="scene" id="scene">
+    <div class="card">
+        <h1>My Queen 👑</h1>
+        <p>Feyi… will you go on a date with me? 💖</p>
+
+        <div class="buttons">
+            <button id="yes" onclick="openLetter()">YES 😍</button>
+            <button id="no">NO 😭</button>
+        </div>
+    </div>
+</div>
+
+<div class="letter" id="letter">
+    <div class="letter-box">
+        <h2>Dear Feyi 💌</h2>
+        <p>
+            From the moment you came into my life,  
+            everything started feeling softer, warmer, and brighter.  
+            This isn’t just a date…  
+            it’s me choosing you, and hoping you choose me too.
+            <br><br>
+            Will you be mine? 💖
+        </p>
+        <div class="tap">Tap anywhere 💕</div>
+    </div>
+</div>
+
+<script>
+/* MUSIC AUTOPLAY FIX */
+document.body.addEventListener("click", () => {
+    document.getElementById("music").play();
+}, { once: true });
+
+/* NO BUTTON RUNS */
+const noBtn = document.getElementById("no");
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+function moveNo() {
+    noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+}
+
+/* LOVE LETTER */
+function openLetter() {
+    document.getElementById("letter").style.display = "flex";
+}
+
+/* CLOSE LETTER */
+document.getElementById("letter").addEventListener("click", () => {
+    document.getElementById("letter").style.display = "none";
+});
+
+/* PARALLAX */
+const scene = document.getElementById("scene");
+document.addEventListener("mousemove", e => {
+    let x = (window.innerWidth / 2 - e.clientX) / 30;
+    let y = (window.innerHeight / 2 - e.clientY) / 30;
+    scene.style.transform = `rotateY(${x}deg) rotateX(${y}deg)`;
+});
+
+/* HEARTS */
+for (let i = 0; i < 20; i++) {
+    let h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "💖";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.animationDelay = Math.random() * 5 + "s";
+    document.body.appendChild(h);
+}
+</script>
+
+</body>
+</html>
